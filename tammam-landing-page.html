@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAMMAM Sourcing &amp; Shopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2537;
+    --navy-2:#16324a;
+    --gold:#D4AF37;
+    --gold-2:#c19a26;
+    --white:#FFFFFF;
+    --slate:#F4F6F8;
+    --line:#e2e6ea;
+    --muted:#5b6b78;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--navy);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  html[data-lang="ar"] body{font-family:'Cairo',sans-serif;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  [data-i18n], [data-i18n-html]{transition:opacity .18s ease;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--navy);white-space:nowrap;}
+  .brand .mark{
+    width:34px;height:34px;border-radius:8px;
+    background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 60%,var(--gold) 130%);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;flex-shrink:0;
+  }
+  nav.menu{display:flex;gap:30px;font-weight:600;font-size:14.5px;}
+  nav.menu a{opacity:.82;position:relative;padding:4px 0;}
+  nav.menu a:hover{opacity:1;}
+  nav.menu a::after{
+    content:"";position:absolute;bottom:-3px;left:0;right:0;height:2px;background:var(--gold);
+    transform:scaleX(0);transition:transform .2s ease;transform-origin:center;
+  }
+  nav.menu a:hover::after{transform:scaleX(1);}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .lang-switch{display:flex;gap:2px;background:var(--slate);border-radius:20px;padding:3px;border:1px solid var(--line);}
+  .lang-switch button{
+    padding:6px 12px;border-radius:16px;font-size:12.5px;font-weight:700;color:var(--muted);
+  }
+  .lang-switch button.active{background:var(--navy);color:var(--white);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 22px;border-radius:9px;font-weight:700;font-size:14.5px;
+    white-space:nowrap;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 6px 16px rgba(212,175,55,.28);}
+  .btn-gold:hover{background:var(--gold-2);transform:translateY(-1px);}
+  .btn-outline{border:1.5px solid var(--navy);color:var(--navy);}
+  .btn-outline:hover{background:var(--navy);color:var(--white);}
+  .nav-cta{padding:9px 18px;font-size:13.5px;}
+  .burger{display:none;width:38px;height:38px;border-radius:8px;background:var(--slate);align-items:center;justify-content:center;flex-shrink:0;}
+  .burger span{display:block;width:16px;height:2px;background:var(--navy);position:relative;}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--navy);}
+  .burger span::before{top:-5px;} .burger span::after{top:5px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding:76px 0 90px;
+    background:
+      radial-gradient(1100px 480px at 85% -10%, rgba(212,175,55,.10), transparent 60%),
+      var(--white);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--slate);border:1px solid var(--line);
+    padding:7px 14px;border-radius:20px;font-size:12.5px;font-weight:700;color:var(--navy-2);
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+  h1{
+    font-size:44px;line-height:1.16;font-weight:800;letter-spacing:-.01em;
+    color:var(--navy);margin-bottom:22px;
+  }
+  h1 .accent{color:var(--gold-2);}
+  .sub{font-size:17px;color:var(--muted);max-width:560px;margin-bottom:30px;}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px;}
+  .hero-ctas .btn{padding:14px 26px;font-size:15px;}
+  .trust-badges{display:flex;flex-wrap:wrap;gap:22px;}
+  .trust-badges .item{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--navy-2);}
+  .trust-badges .check{
+    width:19px;height:19px;border-radius:50%;background:var(--navy);
+    color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;
+  }
+
+  /* --- SIGNATURE: live inspection panel --- */
+  .inspect-card{
+    position:relative;background:var(--navy);border-radius:20px;padding:22px;
+    box-shadow:0 30px 60px -20px rgba(15,37,55,.45);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .inspect-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .rec{display:flex;align-items:center;gap:7px;color:#ff6b6b;font-size:12px;font-weight:800;letter-spacing:.04em;}
+  .rec .rdot{width:8px;height:8px;border-radius:50%;background:#ff5252;animation:pulse 1.2s infinite;}
+  .inspect-top .loc{color:rgba(255,255,255,.55);font-size:11.5px;font-weight:600;}
+  .inspect-frame{
+    position:relative;height:230px;border-radius:12px;overflow:hidden;
+    background:linear-gradient(160deg,#1a3a52,#0c1e2c 70%);
+  }
+  .garment{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .scanline{
+    position:absolute;left:6%;right:6%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    box-shadow:0 0 12px 2px rgba(212,175,55,.6);
+    animation:scan 2.6s ease-in-out infinite;
+  }
+  @keyframes scan{0%{top:8%;}50%{top:88%;}100%{top:8%;}}
+  .frame-corners span{position:absolute;width:16px;height:16px;border:2px solid rgba(212,175,55,.7);}
+  .frame-corners span:nth-child(1){top:10px;left:10px;border-right:none;border-bottom:none;}
+  .frame-corners span:nth-child(2){top:10px;right:10px;border-left:none;border-bottom:none;}
+  .frame-corners span:nth-child(3){bottom:10px;left:10px;border-right:none;border-top:none;}
+  .frame-corners span:nth-child(4){bottom:10px;right:10px;border-left:none;border-top:none;}
+  .verify-chip{
+    position:absolute;bottom:10px;left:10px;right:10px;
+    background:rgba(15,37,55,.72);backdrop-filter:blur(4px);
+    border:1px solid rgba(212,175,55,.35);border-radius:8px;
+    padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:#fff;
+  }
+  .verify-chip .ok{color:var(--gold);}
+  .inspect-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+  .inspect-stats div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 8px;text-align:center;}
+  .inspect-stats b{display:block;color:var(--gold);font-size:17px;font-weight:800;}
+  .inspect-stats span{color:rgba(255,255,255,.6);font-size:10.5px;font-weight:600;}
+
+  /* ---------- SECTIONS shared ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .kicker{color:var(--gold-2);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
+  html[data-lang="ar"] .kicker{letter-spacing:0;}
+  h2{font-size:32px;font-weight:800;color:var(--navy);margin-bottom:14px;letter-spacing:-.01em;}
+  .section-head p{color:var(--muted);font-size:16px;}
+  .bg-slate{background:var(--slate);}
+
+  /* ---------- ABOUT / METRICS ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .metric-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 24px;position:relative;overflow:hidden;
+  }
+  .metric-card::before{
+    content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--gold);
+  }
+  .metric-num{font-size:34px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+  .metric-label{color:var(--muted);font-size:14px;font-weight:600;}
+
+  /* ---------- SERVICES ---------- */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .service-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 22px;transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .service-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -18px rgba(15,37,55,.25);border-color:var(--gold);}
+  .service-icon{
+    width:46px;height:46px;border-radius:11px;background:var(--navy);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;
+  }
+  .service-card h3{font-size:16.5px;font-weight:700;margin-bottom:8px;color:var(--navy);}
+  .service-card p{font-size:13.8px;color:var(--muted);}
+
+  /* ---------- COMPARISON TABLE ---------- */
+  .compare{
+    background:var(--navy);border-radius:20px;padding:8px;overflow:hidden;
+  }
+  table{width:100%;border-collapse:collapse;}
+  thead th{
+    padding:20px 22px;text-align:start;color:rgba(255,255,255,.55);font-size:13px;font-weight:700;
+  }
+  thead th.col-tammam{
+    color:var(--navy);background:var(--gold);border-radius:12px 12px 0 0;
+  }
+  html[data-lang="ar"] thead th.col-tammam{border-radius:12px 12px 0 0;}
+  tbody td{padding:18px 22px;font-size:14.5px;color:rgba(255,255,255,.85);border-top:1px solid rgba(255,255,255,.08);}
+  tbody td.col-tammam{
+    background:rgba(212,175,55,.12);color:#fff;font-weight:700;border-top:1px solid rgba(212,175,55,.25);
+  }
+  tbody tr:last-child td.col-tammam{border-radius:0 0 12px 12px;}
+  .row-label{font-weight:700;color:#fff;}
+  .tick{color:var(--gold);margin-inline-end:6px;}
+  .cross{color:rgba(255,255,255,.4);margin-inline-end:6px;}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 100%);
+    border-radius:24px;padding:64px 48px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-banner::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 300px at 50% 0%, rgba(212,175,55,.18), transparent 70%);
+  }
+  .cta-banner h2{color:#fff;position:relative;z-index:1;max-width:600px;margin:0 auto 26px;}
+  .cta-banner .btn{position:relative;z-index:1;padding:15px 34px;font-size:15.5px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy);color:rgba(255,255,255,.75);padding:64px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1);}
+  footer h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:14px;letter-spacing:.02em;}
+  footer .brand-name{font-size:18px;font-weight:800;color:#fff;margin-bottom:10px;}
+  footer p{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.62);}
+  footer .foot-line{display:block;margin-bottom:6px;font-size:13.5px;color:rgba(255,255,255,.72);}
+  .foot-bottom{padding-top:26px;text-align:center;font-size:12.5px;color:rgba(255,255,255,.45);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    nav.menu{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .inspect-card{max-width:420px;}
+    .metrics{grid-template-columns:1fr;}
+    .services{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr;gap:28px;}
+    thead th, tbody td{padding:14px 12px;font-size:13px;}
+  }
+  @media(max-width:600px){
+    h1{font-size:32px;}
+    h2{font-size:26px;}
+    .services{grid-template-columns:1fr;}
+    .cta-banner{padding:44px 24px;}
+    .nav-cta{display:none;}
+    .compare{overflow-x:auto;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="mark">T</span><span data-i18n="brand">TAMMAM</span></div>
+    <nav class="menu">
+      <a href="#home" data-i18n="nav.home">الرئيسية</a>
+      <a href="#about" data-i18n="nav.about">من نحن</a>
+      <a href="#services" data-i18n="nav.services">خدماتنا</a>
+      <a href="#why" data-i18n="nav.why">لماذا تمام</a>
+      <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button data-set-lang="ar" class="active">العربية</button>
+        <button data-set-lang="en">English</button>
+        <button data-set-lang="tr">Türkçe</button>
+      </div>
+      <a href="#" class="btn btn-gold nav-cta" data-i18n="nav.cta">انضم للتليجرام VIP</a>
+    </div>
+    <div class="burger" aria-hidden="true"><span></span></div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">من قلب إسطنبول إلى متجرك</span></div>
+      <h1 data-i18n-html="hero.h1">التوريد المباشر والشحن السريع لملابس الجملة من قلب إسطنبول</h1>
+      <p class="sub" data-i18n="hero.sub">نربط أصحاب المحلات والتجار بأفضل مصانع الملابس التركية. فحص ميداني حي وتوصيل سريع حتى باب متجرك خلال 2–4 أسابيع.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-gold" data-i18n="hero.cta1">استعرض الكتالوج المباشر على تليجرام</a>
+        <a href="#contact" class="btn btn-outline" data-i18n="hero.cta2">تحدث مع وكيل التوريد</a>
+      </div>
+      <div class="trust-badges">
+        <div class="item"><span class="check">✓</span><span data-i18n="hero.badge1">+5 سنوات خبرة توريد</span></div>
+        <div class="item"><span class="check">✓</span><span data-i18n="hero.badge2">شركة مسجلة رسميًا في تركيا</span></div>
+        <div class="item"><span class="check">✓</span><span data-i18n="hero.badge3">دفع بالعملة المحلية</span></div>
+      </div>
+    </div>
+
+    <div class="inspect-card">
+      <div class="inspect-top">
+        <div class="rec"><span class="rdot"></span> LIVE</div>
+        <div class="loc" data-i18n="hero.panelLoc">سوق أوسمان بك، إسطنبول</div>
+      </div>
+      <div class="inspect-frame">
+        <div class="garment">
+          <svg width="120" height="150" viewBox="0 0 120 150" fill="none">
+            <path d="M40 10 L20 30 L28 45 L38 38 L38 140 L82 140 L82 38 L92 45 L100 30 L80 10 L70 18 Q60 26 50 18 Z" fill="rgba(212,175,55,.18)" stroke="var(--gold)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="scanline"></div>
+        <div class="frame-corners"><span></span><span></span><span></span><span></span></div>
+        <div class="verify-chip"><span class="ok">✓</span><span data-i18n="hero.panelVerify">الخياطة والقماش — مطابقان للمواصفات</span></div>
+      </div>
+      <div class="inspect-stats">
+        <div><b>2–4</b><span data-i18n="hero.statWeeks">أسابيع تسليم</span></div>
+        <div><b>$2</b><span data-i18n="hero.statFee">رسم ثابت/قطعة</span></div>
+        <div><b>9</b><span data-i18n="hero.statShops">محلات موردة</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="about.kicker">من نحن</div>
+      <h2 data-i18n="about.h2">إرث دولي في تجارة الأزياء، بدقة تركية كاملة</h2>
+      <p data-i18n="about.p">أكثر من 5 سنوات من خبرة النخبة في التوريد والتجارة الدولية للأزياء، بدأت في أسواق الملابس الأوروبية والإيطالية الراقية، ونطبقها اليوم بدقة وشفافية تامة وتسجيل رسمي كامل في تجارة الجملة التركية.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric-card"><div class="metric-num">+5</div><div class="metric-label" data-i18n="about.m1">سنوات من إرث التوريد الدولي</div></div>
+      <div class="metric-card"><div class="metric-num">4–2</div><div class="metric-label" data-i18n="about.m2">أسابيع شحن سريع باليد (تخطي تأخير الموانئ)</div></div>
+      <div class="metric-card"><div class="metric-num">$2</div><div class="metric-label" data-i18n="about.m3">رسم ثابت لكل قطعة — بدون هوامش خفية</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="bg-slate">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="services.kicker">خدماتنا</div>
+      <h2 data-i18n="services.h2">كل خطوة تحت الفحص، من المصنع إلى بابك</h2>
+    </div>
+    <div class="services">
+      <div class="service-card">
+        <div class="service-icon">👁</div>
+        <h3 data-i18n="services.s1t">فحص ميداني مباشر</h3>
+        <p data-i18n="services.s1p">تغطية فيديو يومية من أسواق الجملة، للتحقق من جودة القماش والتشطيب والخياطة قبل الشراء.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">$</div>
+        <h3 data-i18n="services.s2t">عمولة ثابتة وشفافة</h3>
+        <p data-i18n="services.s2p">رسم ثابت 2$ للقطعة (1$ للطلبات الكبيرة فوق 1000$). بدون أي هوامش سعر خفية.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✈</div>
+        <h3 data-i18n="services.s3t">شحن سريع باليد</h3>
+        <p data-i18n="services.s3p">تسليم سريع خلال 28-14 يومًا، متجاوزين تأخيرات الشحن البحري التي تصل لـ6 أشهر.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏦</div>
+        <h3 data-i18n="services.s4t">دفع محلي بلا تعقيد</h3>
+        <p data-i18n="services.s4p">ادفع بعملتك المحلية بدون أي رسوم تحويل، عبر حساب بنكي تركي رسمي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="compare.kicker">لماذا تمام</div>
+      <h2 data-i18n="compare.h2">قارن بنفسك</h2>
+      <p data-i18n="compare.p">تمام مقابل الشحن البحري التقليدي والوسطاء غير الموثوقين.</p>
+    </div>
+    <div class="compare">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="compare.colCriteria"></th>
+            <th class="col-tammam" data-i18n="compare.colTammam">TAMMAM</th>
+            <th data-i18n="compare.colOthers">الطرق التقليدية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label" data-i18n="compare.r1">وقت التسليم</td>
+            <td class="col-tammam"><span class="tick">✓</span><span data-i18n="compare.r1a">2–4 أسابيع</span></td>
+            <td><span class="cross">✕</span><span data-i18n="compare.r1b">3–6 أشهر</span></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-i18n="compare.r2">ضبط الجودة</td>
+            <td class="col-tammam"><span class="tick">✓</span><span data-i18n="compare.r2a">فيديو مباشر وفحص ميداني</span></td>
+            <td><span class="cross">✕</span><span data-i18n="compare.r2b">صور كتالوج ثابتة</span></td>
+          </tr>
+          <tr>
+            <td class="row-label" data-i18n="compare.r3">الأمان المالي</td>
+            <td class="col-tammam"><span class="tick">✓</span><span data-i18n="compare.r3a">حساب شركة رسمي ودفع محلي</span></td>
+            <td><span class="cross">✕</span><span data-i18n="compare.r3b">تحويلات شخصية غير موثقة</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-banner">
+      <h2 data-i18n="ctaBanner.h2">هل أنت جاهز لتوريد تشكيلات جملة جديدة لمتجرك؟</h2>
+      <a href="#" class="btn btn-gold" data-i18n="ctaBanner.btn">انضم لقناة التليجرام الآن</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand-name" data-i18n="footer.brand">TAMMAM Sourcing &amp; Shopping</div>
+        <p data-i18n="footer.owner">تمام علامة تجارية مسجلة، مملوكة ومُدارة من قِبل شركة ELMADI COMPANY DIŞ TİCARET LİMİTED ŞİRKETİ.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.addressTitle">العنوان والتواصل</h4>
+        <span class="foot-line" data-i18n="footer.address">İNÖNÜ MAH. CUMHURİYET CAD. BİNGÜL APT NO: 61 İÇ KAPI NO: 8 ŞİŞLİ / İSTANBUL</span>
+        <span class="foot-line">WhatsApp: +90 534 737 79 22</span>
+        <span class="foot-line">Email: info.elmadi@gmail.com</span>
+      </div>
+      <div>
+        <h4 data-i18n="footer.linksTitle">روابط سريعة</h4>
+        <span class="foot-line"><a href="#home" data-i18n="nav.home">الرئيسية</a></span>
+        <span class="foot-line"><a href="#about" data-i18n="nav.about">من نحن</a></span>
+        <span class="foot-line"><a href="#services" data-i18n="nav.services">خدماتنا</a></span>
+        <span class="foot-line"><a href="#why" data-i18n="nav.why">لماذا تمام</a></span>
+      </div>
+    </div>
+    <div class="foot-bottom">Copyright © 2026 TAMMAM. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  ar: {
+    brand: "TAMMAM",
+    "nav.home":"الرئيسية","nav.about":"من نحن","nav.services":"خدماتنا","nav.why":"لماذا تمام","nav.contact":"تواصل معنا",
+    "nav.cta":"انضم للتليجرام VIP",
+    "hero.eyebrow":"من قلب إسطنبول إلى متجرك",
+    "hero.h1":"التوريد المباشر والشحن السريع لملابس الجملة من قلب إسطنبول",
+    "hero.sub":"نربط أصحاب المحلات والتجار بأفضل مصانع الملابس التركية. فحص ميداني حي وتوصيل سريع حتى باب متجرك خلال 2–4 أسابيع.",
+    "hero.cta1":"استعرض الكتالوج المباشر على تليجرام",
+    "hero.cta2":"تحدث مع وكيل التوريد",
+    "hero.badge1":"+5 سنوات خبرة توريد","hero.badge2":"شركة مسجلة رسميًا في تركيا","hero.badge3":"دفع بالعملة المحلية",
+    "hero.panelLoc":"سوق أوسمان بك، إسطنبول",
+    "hero.panelVerify":"الخياطة والقماش — مطابقان للمواصفات",
+    "hero.statWeeks":"أسابيع تسليم","hero.statFee":"رسم ثابت/قطعة","hero.statShops":"محلات موردة",
+    "about.kicker":"من نحن",
+    "about.h2":"إرث دولي في تجارة الأزياء، بدقة تركية كاملة",
+    "about.p":"أكثر من 5 سنوات من خبرة النخبة في التوريد والتجارة الدولية للأزياء، بدأت في أسواق الملابس الأوروبية والإيطالية الراقية، ونطبقها اليوم بدقة وشفافية تامة وتسجيل رسمي كامل في تجارة الجملة التركية.",
+    "about.m1":"سنوات من إرث التوريد الدولي","about.m2":"أسابيع شحن سريع باليد (تخطي تأخير الموانئ)","about.m3":"رسم ثابت لكل قطعة — بدون هوامش خفية",
+    "services.kicker":"خدماتنا",
+    "services.h2":"كل خطوة تحت الفحص، من المصنع إلى بابك",
+    "services.s1t":"فحص ميداني مباشر","services.s1p":"تغطية فيديو يومية من أسواق الجملة، للتحقق من جودة القماش والتشطيب والخياطة قبل الشراء.",
+    "services.s2t":"عمولة ثابتة وشفافة","services.s2p":"رسم ثابت 2$ للقطعة (1$ للطلبات الكبيرة فوق 1000$). بدون أي هوامش سعر خفية.",
+    "services.s3t":"شحن سريع باليد","services.s3p":"تسليم سريع خلال 28-14 يومًا، متجاوزين تأخيرات الشحن البحري التي تصل لـ6 أشهر.",
+    "services.s4t":"دفع محلي بلا تعقيد","services.s4p":"ادفع بعملتك المحلية بدون أي رسوم تحويل، عبر حساب بنكي تركي رسمي.",
+    "compare.kicker":"لماذا تمام","compare.h2":"قارن بنفسك","compare.p":"تمام مقابل الشحن البحري التقليدي والوسطاء غير الموثوقين.",
+    "compare.colCriteria":"","compare.colTammam":"TAMMAM","compare.colOthers":"الطرق التقليدية",
+    "compare.r1":"وقت التسليم","compare.r1a":"2–4 أسابيع","compare.r1b":"3–6 أشهر",
+    "compare.r2":"ضبط الجودة","compare.r2a":"فيديو مباشر وفحص ميداني","compare.r2b":"صور كتالوج ثابتة",
+    "compare.r3":"الأمان المالي","compare.r3a":"حساب شركة رسمي ودفع محلي","compare.r3b":"تحويلات شخصية غير موثقة",
+    "ctaBanner.h2":"هل أنت جاهز لتوريد تشكيلات جملة جديدة لمتجرك؟","ctaBanner.btn":"انضم لقناة التليجرام الآن",
+    "footer.brand":"TAMMAM Sourcing & Shopping",
+    "footer.owner":"تمام علامة تجارية مسجلة، مملوكة ومُدارة من قِبل شركة ELMADI COMPANY DIŞ TİCARET LİMİTED ŞİRKETİ.",
+    "footer.addressTitle":"العنوان والتواصل",
+    "footer.address":"İNÖNÜ MAH. CUMHURİYET CAD. BİNGÜL APT NO: 61 İÇ KAPI NO: 8 ŞİŞLİ / İSTANBUL",
+    "footer.linksTitle":"روابط سريعة"
+  },
+  en: {
+    brand: "TAMMAM",
+    "nav.home":"Home","nav.about":"About Us","nav.services":"Services","nav.why":"Why Tammam","nav.contact":"Contact",
+    "nav.cta":"Join VIP Telegram",
+    "hero.eyebrow":"From the heart of Istanbul to your store",
+    "hero.h1":"Direct Sourcing &amp; Express Delivery from Istanbul's Leading Fashion Hubs.",
+    "hero.sub":"Connecting apparel retailers with top Turkish fashion manufacturers. On-ground inspection and fast delivery straight to your doorstep in 2–4 weeks.",
+    "hero.cta1":"Explore Live Catalog on Telegram",
+    "hero.cta2":"Talk to Sourcing Agent",
+    "hero.badge1":"5+ Years Sourcing Legacy","hero.badge2":"Registered Turkey Ltd. Co.","hero.badge3":"Local Currency Payments",
+    "hero.panelLoc":"Osmanbey Market, Istanbul",
+    "hero.panelVerify":"Stitching &amp; fabric — meet spec",
+    "hero.statWeeks":"weeks delivery","hero.statFee":"flat fee / piece","hero.statShops":"partner shops",
+    "about.kicker":"About Us",
+    "about.h2":"An international fashion legacy, applied with Turkish precision",
+    "about.p":"5+ years of elite international fashion sourcing and trade experience, originating in high-end European and Italian apparel markets, now applied with total precision, transparency, and official corporate registration to Turkish apparel wholesale.",
+    "about.m1":"Years International Sourcing Legacy","about.m2":"Weeks Express Hand-Carry Freight (bypassing seaport delays)","about.m3":"Flat Fee per Piece — Zero Hidden Markups",
+    "services.kicker":"Our Services",
+    "services.h2":"Every step inspected, from the factory to your door",
+    "services.s1t":"On-Ground Live Inspection","services.s1p":"Daily video coverage from wholesale markets, verifying fabric quality, finishing, and stitching before purchase.",
+    "services.s2t":"Transparent Flat Commission","services.s2p":"Fixed $2/piece fee ($1 for bulk orders over $1,000). No hidden price markups.",
+    "services.s3t":"Express Hand-Carry Logistics","services.s3p":"Fast 14–28 day delivery, bypassing long 6-month seaport delays and customs bottlenecks.",
+    "services.s4t":"Hassle-Free Local Payments","services.s4p":"Pay in your local currency with zero transfer overheads, backed by official Turkish corporate banking.",
+    "compare.kicker":"Why Tammam","compare.h2":"See the difference","compare.p":"TAMMAM vs. traditional sea freight and unverified middlemen.",
+    "compare.colCriteria":"","compare.colTammam":"TAMMAM","compare.colOthers":"Traditional Methods",
+    "compare.r1":"Delivery Time","compare.r1a":"2–4 Weeks","compare.r1b":"3–6 Months",
+    "compare.r2":"Quality Control","compare.r2a":"Live Video &amp; On-Site Inspection","compare.r2b":"Static Catalog Photos",
+    "compare.r3":"Financial Safety","compare.r3a":"Corporate Banking / Local Payments","compare.r3b":"Unverified Personal Transfers",
+    "ctaBanner.h2":"Ready to Source Fresh Wholesale Collections for Your Boutique?","ctaBanner.btn":"Join Telegram Channel Now",
+    "footer.brand":"TAMMAM Sourcing & Shopping",
+    "footer.owner":"TAMMAM is a registered trade brand owned and operated by ELMADI COMPANY DIŞ TİCARET LİMİTED ŞİRKETİ.",
+    "footer.addressTitle":"Corporate Address &amp; Contact",
+    "footer.address":"İNÖNÜ MAH. CUMHURİYET CAD. BİNGÜL APT NO: 61 İÇ KAPI NO: 8 ŞİŞLİ / İSTANBUL",
+    "footer.linksTitle":"Quick Links"
+  },
+  tr: {
+    brand: "TAMMAM",
+    "nav.home":"Ana Sayfa","nav.about":"Hakkımızda","nav.services":"Hizmetler","nav.why":"Neden Tammam","nav.contact":"İletişim",
+    "nav.cta":"VIP Telegram'a Katıl",
+    "hero.eyebrow":"İstanbul'un kalbinden mağazanıza",
+    "hero.h1":"İstanbul'un Tekstil Merkezlerinden Doğrudan Tedarik ve Hızlı Lojistik.",
+    "hero.sub":"Perakendecileri en iyi Türk tekstil üreticileriyle buluşturuyoruz. Yerinde inceleme ve 2–4 hafta içinde kapınıza teslimat.",
+    "hero.cta1":"Telegram'da Canlı Kataloğu Keşfet",
+    "hero.cta2":"Tedarik Uzmanıyla Konuş",
+    "hero.badge1":"5+ Yıllık Tedarik Deneyimi","hero.badge2":"Türkiye'de Kayıtlı Ltd. Şti.","hero.badge3":"Yerel Para Birimiyle Ödeme",
+    "hero.panelLoc":"Osmanbey Çarşısı, İstanbul",
+    "hero.panelVerify":"Dikiş ve kumaş — spesifikasyona uygun",
+    "hero.statWeeks":"hafta teslimat","hero.statFee":"sabit ücret/adet","hero.statShops":"tedarikçi mağaza",
+    "about.kicker":"Hakkımızda",
+    "about.h2":"Uluslararası moda mirası, tam Türk hassasiyetiyle",
+    "about.p":"Üst düzey Avrupa ve İtalyan hazır giyim pazarlarında başlayan 5 yılı aşkın uluslararası moda tedarik ve ticaret deneyimi, bugün Türk hazır giyim toptan ticaretine tam hassasiyet, şeffaflık ve resmi şirket kaydıyla uygulanıyor.",
+    "about.m1":"Yıllık Uluslararası Tedarik Mirası","about.m2":"Hafta Ekspres Elden Taşıma (liman gecikmelerini atlayarak)","about.m3":"Adet Başına Sabit Ücret — Gizli Zam Yok",
+    "services.kicker":"Hizmetlerimiz",
+    "services.h2":"Fabrikadan kapınıza her adım denetimde",
+    "services.s1t":"Yerinde Canlı İnceleme","services.s1p":"Satın almadan önce kumaş kalitesini, işçiliği ve dikişi doğrulayan toptan pazarlardan günlük video yayını.",
+    "services.s2t":"Şeffaf Sabit Komisyon","services.s2p":"Sabit 2$/adet ücret (1.000$ üzeri toplu siparişlerde 1$). Gizli fiyat farkı yok.",
+    "services.s3t":"Ekspres Elden Taşıma Lojistiği","services.s3p":"6 aya varan uzun liman gecikmelerini ve gümrük darboğazlarını atlayan 14–28 günlük hızlı teslimat.",
+    "services.s4t":"Sorunsuz Yerel Ödeme","services.s4p":"Resmi Türk şirket bankacılığı güvencesiyle, transfer masrafı olmadan yerel para biriminizle ödeyin.",
+    "compare.kicker":"Neden Tammam","compare.h2":"Farkı görün","compare.p":"TAMMAM'ı geleneksel deniz yolu taşımacılığı ve doğrulanmamış aracılarla karşılaştırın.",
+    "compare.colCriteria":"","compare.colTammam":"TAMMAM","compare.colOthers":"Geleneksel Yöntemler",
+    "compare.r1":"Teslimat Süresi","compare.r1a":"2–4 Hafta","compare.r1b":"3–6 Ay",
+    "compare.r2":"Kalite Kontrolü","compare.r2a":"Canlı Video ve Yerinde İnceleme","compare.r2b":"Statik Katalog Fotoğrafları",
+    "compare.r3":"Finansal Güvenlik","compare.r3a":"Kurumsal Bankacılık / Yerel Ödeme","compare.r3b":"Doğrulanmamış Kişisel Transferler",
+    "ctaBanner.h2":"Mağazanız İçin Yeni Toptan Koleksiyonlar Tedarik Etmeye Hazır mısınız?","ctaBanner.btn":"Şimdi Telegram Kanalına Katıl",
+    "footer.brand":"TAMMAM Sourcing & Shopping",
+    "footer.owner":"TAMMAM, ELMADI COMPANY DIŞ TİCARET LİMİTED ŞİRKETİ tarafından sahip olunan ve işletilen kayıtlı bir ticari markadır.",
+    "footer.addressTitle":"Şirket Adresi ve İletişim",
+    "footer.address":"İNÖNÜ MAH. CUMHURİYET CAD. BİNGÜL APT NO: 61 İÇ KAPI NO: 8 ŞİŞLİ / İSTANBUL",
+    "footer.linksTitle":"Hızlı Bağlantılar"
+  }
+};
+
+function setLang(lang){
+  const html = document.documentElement;
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(translations[lang][key] !== undefined) el.textContent = translations[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
+  });
+  document.querySelectorAll('.lang-switch button').forEach(btn=>{
+    btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+  });
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn=>{
+  btn.addEventListener('click', ()=> setLang(btn.getAttribute('data-set-lang')));
+});
+
+setLang('ar');
+</script>
+</body>
+</html>
